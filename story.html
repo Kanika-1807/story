@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bridge at Dawn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        nav h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 5rem 2rem;
+            background: white;
+            margin: 3rem 0;
+            border-radius: 15px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-section h3 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .story-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 2rem;
+        }
+
+        /* Story Reading Container */
+        .story-reading-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 2rem;
+        }
+
+        .story-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 120px;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .story-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .audio-player {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .audio-player h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .audio-player audio {
+            filter: invert(1);
+            border-radius: 5px;
+        }
+
+        .story-text-container {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .story-text-container .story-text {
+            margin-bottom: 1.5rem;
+        }
+
+        .story-text-container .story-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery h3 {
+            font-size: 2.5rem;
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .gallery h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav h1 {
+                font-size: 1.3rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding: 2rem 1rem;
+            }
+
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .story-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .story-section h3 {
+                font-size: 1.8rem;
+            }
+
+            .story-reading-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .story-image {
+                position: static;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .gallery-item img {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .hero {
+                margin-top: 150px;
+            }
+
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .story-section h3 {
+                font-size: 1.5rem;
+            }
+
+            .story-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <h1>The Bridge at Dawn</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Story</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>The Bridge at Dawn</h2>
+            <p>Discover a captivating tale of mystery, hope, and the transformative power of a single moment. Experience the magic that unfolds as dawn breaks over an ancient bridge, where destinies collide and lives are forever changed.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('story').scrollIntoView({behavior: 'smooth'})">Read Story</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})">View Gallery</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/ChatGPT Image Jan 18, 2026, 09_22_57 PM.png" alt="The Bridge at Dawn - Story Poster">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🌅</div>
+            <h4>Mystical Atmosphere</h4>
+            <p>Immerse yourself in the ethereal ambiance of dawn, where light dances across water and shadows reveal secrets.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌉</div>
+            <h4>Timeless Bridge</h4>
+            <p>An ancient bridge becomes a character itself, standing witness to countless stories and transformations through the ages.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h4>Magic Moments</h4>
+            <p>Experience moments of pure magic where the ordinary becomes extraordinary and fate intervenes in unexpected ways.</p>
+        </div>
+    </section>
+
+    <!-- Story Reading Section -->
+    <section class="story-section" id="story">
+        <h3>Read the Story</h3>
+        <div class="story-reading-container">
+            <div class="story-image">
+                <img src="images/WhatsApp Image 2026-01-17 at 11.44.39 AM.jpeg" alt="The Bridge at Dawn Story Scene">
+            </div>
+            <div class="story-content">
+                <div class="audio-player">
+                    <h4>🎧 Listen While You Read</h4>
+                    <audio controls style="width: 100%; margin: 1rem 0;">
+                        <source src="images/ElevenLabs_2026-01-18T15_45_42_Rachel_pre_sp100_s50_sb75_se0_b_m2.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+                <div class="story-text-container">
+                    <p class="story-text">
+                        At dawn, when the sky was still deciding on its color, the castle rose from the cliffs like a dream that refused to fade. Its blue spires caught the first light and scattered it across stone and water, as if the morning itself had bent to look closer. Below, the river unfurled in silver ribbons, tumbling into a waterfall that sang to the valley—an old song, patient and enduring.
+                    </p>
+                    <p class="story-text">
+                        Across the ancient bridge rode two kings.
+                    </p>
+                    <p class="story-text">
+                        King Aurelian of the High Vale sat tall on his white horse, pale cloak stirring like mist. His gaze lingered on the water, on the mossed stones that had watched centuries pass. Beside him rode King Caelum of the Sunreach Plains, sun-dark armor warmed by gold accents, his brown stallion moving with restless strength.
+                    </p>
+                    <p class="story-text">
+                        For a moment, only hooves and water spoke.
+                    </p>
+                    <p class="story-text">
+                        "It's strange," Aurelian said at last, his voice calm but carrying far, "how this place looks untouched by our mistakes."
+                    </p>
+                    <p class="story-text">
+                        Caelum smiled faintly. "Places like this don't care who wins wars. They just wait for us to grow tired of losing."
+                    </p>
+                    <p class="story-text">
+                        Above them, birds burst into the sky—crimson, sapphire, emerald, gold—wheeling in wide arcs. Their wings painted the air, and the valley seemed to breathe with them.
+                    </p>
+                    <p class="story-text">
+                        Caelum tilted his head upward. "My people say those birds carry news between worlds."
+                    </p>
+                    <p class="story-text">
+                        "And what news do you think they carry today?" Aurelian asked.
+                    </p>
+                    <p class="story-text">
+                        "That two stubborn kings have finally shown up at the same bridge," Caelum replied. "And neither is turning back."
+                    </p>
+                    <p class="story-text">
+                        They reached the center of the bridge, where the river slowed, deep and reflective. A white swan glided below, unbothered by crowns or borders.
+                    </p>
+                    <p class="story-text">
+                        Aurelian drew a slow breath. "Do you know why my father never crossed this bridge with yours?"
+                    </p>
+                    <p class="story-text">
+                        Caelum shook his head.
+                    </p>
+                    <p class="story-text">
+                        "He said peace would make him look weak."
+                    </p>
+                    <p class="story-text">
+                        Caelum's jaw tightened. "Mine said peace would make him forget who the enemy was."
+                    </p>
+                    <p class="story-text">
+                        The waterfall thundered, as if laughing at them both.
+                    </p>
+                    <p class="story-text">
+                        "I lost a brother to that thinking," Aurelian continued, voice steady but weighted. "He believed flags mattered more than mornings like this."
+                    </p>
+                    <p class="story-text">
+                        Caelum looked at the castle behind them, at the open gates gleaming in the light. "I lost time," he said. "Years spent sharpening blades instead of learning what lay beyond my own horizon."
+                    </p>
+                    <p class="story-text">
+                        The birds cried again, circling lower now.
+                    </p>
+                    <p class="story-text">
+                        Caelum turned, extending his hand. "What if our children learn the sound of this river instead of the clash of steel?"
+                    </p>
+                    <p class="story-text">
+                        Aurelian placed his hand over Caelum's, firm and sure. "Then let this bridge be remembered as the place where borders softened."
+                    </p>
+                    <p class="story-text">
+                        They urged their horses forward together. The bridge echoed with twin rhythms, not of conquest, but of choice. And as the kings rode on, the river carried their reflection downstream—two figures side by side, framed by stone, sky, and the quiet courage of peace finally spoken. They did not look back.
+                    </p>
+                    <p class="story-text">
+                        The castle stood behind them, bright and unburdened, as if it had been waiting centuries for this single morning. The birds thinned into the sky, their colors dissolving into light, their message already delivered. The river flowed on, unbroken, carrying the echo of hooves and vows it would never repeat, only remember.
+                    </p>
+                    <p class="story-text">
+                        Two kings rode forward, not as mirrors, not as rivals, but as parallel lines finally meeting. Crowns rested on their brows, yet it was the space between them—no longer guarded, no longer sharp—that mattered most.
+                    </p>
+                    <p class="story-text">
+                        And so the valley learned a new truth that day:
+                        that power can lower its voice,
+                        that history can loosen its grip,
+                        and that sometimes, the bravest thing a king can do
+                        is cross a bridge
+                        and not turn it into a battlefield.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h3>Visual Journey</h3>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/ChatGPT Image Jan 18, 2026, 09_22_57 PM.png" alt="The Bridge at Dawn">
+            </div>
+            <div class="gallery-item">
+                <img src="images/WhatsApp Image 2026-01-17 at 11.44.39 AM.jpeg" alt="Story Scene">
+            </div>
+            <div class="gallery-item">
+                <img src="images/ChatGPT Image Jan 18, 2026, 09_22_57 PM.png" alt="Dawn's Light">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>The Bridge at Dawn</h3>
+        <p>&copy; 2026 A Journey of Discovery and Magic</p>
+        <p>Experience the mystery. Embrace the magic. Find your bridge.</p>
+        <div class="social-links">
+            <a href="#">📧 Email</a>
+            <a href="#">🐦 Twitter</a>
+            <a href="#">📱 Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards and story sections
+        document.querySelectorAll('.feature-card, .story-section, .gallery-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
